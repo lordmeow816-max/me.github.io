@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lord_Meeeow</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #ff7eb3, #120018);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+/* Glow animation */
+@keyframes shine {
+  0% {
+    text-shadow:
+      0 0 10px #ff9acb,
+      0 0 20px #ff4da6,
+      0 0 40px #ff4da6;
+    transform: scale(1);
+  }
+  100% {
+    text-shadow:
+      0 0 20px #ffc1dd,
+      0 0 40px #ff4da6,
+      0 0 80px #ff4da6;
+    transform: scale(1.05);
+  }
+}
+
+h1 {
+  font-size: 95px;
+  color: white;
+  letter-spacing: 4px;
+  animation: shine 2s infinite alternate ease-in-out;
+}
+
+/* Floating light particles */
+span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: pink;
+  border-radius: 50%;
+  animation: float 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) scale(0);
+  }
+  to {
+    transform: translateY(-10vh) scale(1);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Lord_Meeeow</h1>
+
+<script>
+for (let i = 0; i < 30; i++) {
+  const dot = document.createElement("span");
+  dot.style.left = Math.random() * 100 + "vw";
+  dot.style.animationDuration = 5 + Math.random() * 5 + "s";
+  dot.style.opacity = Math.random();
+  document.body.appendChild(dot);
+}
+</script>
+
+</body>
+</html>
